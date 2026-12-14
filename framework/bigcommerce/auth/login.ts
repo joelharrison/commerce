@@ -53,11 +53,11 @@ async function login({
     // In development, don't set a secure cookie or the browser will ignore it
     if (process.env.NODE_ENV !== 'production') {
       cookie = cookie.replace('; Secure', '')
-      // SameSite=none can't be set unless the cookie is Secure
-      // bc seems to sometimes send back SameSite=None rather than none so make
-      // this case insensitive
-      cookie = cookie.replace(/; SameSite=none/gi, '; SameSite=lax')
     }
+    // The session cookie is only read by this storefront's own API routes, so
+    // it never needs to be sent on cross-site requests. bc seems to sometimes
+    // send back SameSite=None rather than none so make this case insensitive
+    cookie = cookie.replace(/; SameSite=none/gi, '; SameSite=lax')
 
     response.setHeader(
       'Set-Cookie',

@@ -3,6 +3,7 @@ import createApiHandler, {
   BigcommerceHandler,
 } from '../utils/create-api-handler'
 import isAllowedMethod from '../utils/is-allowed-method'
+import isSameOriginJson from '../utils/is-same-origin-json'
 import { BigcommerceApiError } from '../utils/errors'
 import signup from './handlers/signup'
 
@@ -26,6 +27,7 @@ const signupApi: BigcommerceApiHandler<null, SignupHandlers> = async (
   handlers
 ) => {
   if (!isAllowedMethod(req, res, METHODS)) return
+  if (!isSameOriginJson(req, res)) return
 
   const { cookies } = req
   const cartId = cookies[config.cartCookie]
