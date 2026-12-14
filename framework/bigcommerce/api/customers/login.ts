@@ -3,6 +3,7 @@ import createApiHandler, {
   BigcommerceHandler,
 } from '../utils/create-api-handler'
 import isAllowedMethod from '../utils/is-allowed-method'
+import isSameOriginJson from '../utils/is-same-origin-json'
 import { BigcommerceApiError } from '../utils/errors'
 import login from './handlers/login'
 
@@ -24,9 +25,10 @@ const loginApi: BigcommerceApiHandler<null, LoginHandlers> = async (
   handlers
 ) => {
   if (!isAllowedMethod(req, res, METHODS)) return
+  if (!isSameOriginJson(req, res)) return
 
   try {
-    const body = req.body ?? {}
+    const body = req.body
     return await handlers['login']({ req, res, config, body })
   } catch (error) {
     console.error(error)
